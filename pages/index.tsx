@@ -244,13 +244,13 @@ export default function Home({ moreRepos }: HomeProps) {
                     ))}
                   </ul>
                   <a
-                    href={repoUrl(project.repo)}
+                    href={project.url ?? repoUrl(project.repo)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="card-link"
                     aria-label={`${project.name} on GitHub`}
                   >
-                    <FaGithub aria-hidden="true" /> View code <FaArrowRight aria-hidden="true" />
+                    <FaGithub aria-hidden="true" /> {project.linkLabel ?? "View code"} <FaArrowRight aria-hidden="true" />
                   </a>
                 </article>
               ))}

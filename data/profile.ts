@@ -8,7 +8,7 @@ export const PROFILE = {
   tagline: "Full Stack & DevOps",
   intro:
     "I build full-stack web and mobile apps with Node.js, React and Python, run my own self-hosted infrastructure, " +
-    "and ship everything with tests and CI/CD. Final-semester Computer Science student, former IDF IT team lead.",
+    "contribute to Home Assistant core, and ship everything with tests and CI/CD. Final-semester Computer Science student, former IDF IT team lead.",
   availability: "Open to junior software, full stack and DevOps roles · Israel",
   email: "hodmitrany@gmail.com",
   github: "https://github.com/hod25",
@@ -17,8 +17,8 @@ export const PROFILE = {
 };
 
 export const STATS: { value: string; label: string }[] = [
-  { value: "7", label: "VMs & containers in production at home" },
-  { value: "85K+", label: "photos served to 6 users" },
+  { value: "8", label: "VMs & containers in production at home" },
+  { value: "3", label: "merged open-source PRs (Home Assistant core + library)" },
   { value: "600+", label: "users supported as IDF IT team lead" },
   { value: "2027", label: "B.Sc. Computer Science" },
 ];
@@ -33,10 +33,10 @@ export const ABOUT: string[] = [
 
 export const SKILL_GROUPS: { label: string; items: string[] }[] = [
   { label: "Development", items: ["TypeScript", "Python", "Node.js", "Express", "React", "Next.js", "Flask", "Socket.io", "Capacitor", "MongoDB", "MySQL", "Java", "C#", "C++"] },
-  { label: "Infrastructure", items: ["Proxmox VE", "Docker", "Docker Compose", "TrueNAS", "ZFS", "Linux", "VMware", "Active Directory"] },
-  { label: "Networking & Security", items: ["Cloudflare Zero Trust", "Twingate (ZTNA)", "WireGuard", "Nginx Proxy Manager", "Pi-hole", "NFS / SMB"] },
-  { label: "Cloud & CI/CD", items: ["AWS EC2", "GitHub Actions", "Netlify", "Dependabot"] },
-  { label: "Automation & Monitoring", items: ["Python", "Bash", "systemd timers", "Git", "rclone", "Uptime Kuma", "healthchecks.io"] },
+  { label: "Infrastructure", items: ["Proxmox VE", "Docker", "Docker Compose", "TrueNAS", "ZFS", "LVM", "Linux", "VMware", "Active Directory"] },
+  { label: "Networking & Security", items: ["Cloudflare Zero Trust", "Twingate (ZTNA)", "Tailscale", "WireGuard", "Pi-hole", "NFS / SMB"] },
+  { label: "Cloud & CI/CD", items: ["AWS EC2", "GitHub Actions", "pytest", "Netlify"] },
+  { label: "Automation & Monitoring", items: ["Python", "Bash", "systemd timers", "Git", "rclone", "age", "Uptime Kuma", "healthchecks.io"] },
 ];
 
 export interface TimelineItem {
@@ -81,14 +81,15 @@ export const HOMELAB = {
   title: "Self-Hosted Infrastructure",
   subtitle: "A single Proxmox host running the services my household uses every day.",
   stats: [
-    { value: "2 + 5", label: "VMs + LXC containers" },
+    { value: "2 + 6", label: "VMs + LXC containers" },
     { value: "2×4TB", label: "ZFS mirror" },
     { value: "5", label: "off-site backup jobs" },
     { value: "0", label: "open inbound ports" },
   ],
   points: [
-    "Home Assistant, TrueNAS, Jellyfin with iGPU transcoding, Pi-hole DNS and a Docker stack, plus Immich photos for 6 users (85K+ photos).",
-    "Layered backups: nightly vzdump to NFS, daily and weekly ZFS snapshots, and 5 off-site sync jobs, with rclone crypt for sensitive data.",
+    "Home Assistant, TrueNAS, Jellyfin with iGPU transcoding, Pi-hole DNS, a media stack and a Docker stack, plus Immich photos for 6 users (85K+ photos).",
+    "Layered backups: nightly vzdump to NFS, daily and weekly ZFS snapshots, 5 off-site sync jobs with rclone crypt, and an offline cold-backup disk.",
+    "Upgraded Proxmox VE 8 to 9 in place; an automatic LVM root snapshot is taken before every apt run. Key-only SSH and unprivileged containers.",
     "Host and Home Assistant configuration in Git with automated daily pushes and age-encrypted secrets.",
     "Monitoring with systemd failure hooks, Uptime Kuma, an external healthchecks.io heartbeat and phone alerts through Home Assistant.",
   ],
@@ -109,6 +110,8 @@ export interface Project {
   highlights: string[];
   stack: string[];
   badge?: string;
+  url?: string; // link outside PROFILE.githubUser (defaults to the repo)
+  linkLabel?: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -125,11 +128,24 @@ export const PROJECTS: Project[] = [
     badge: "CI/CD",
   },
   {
-    name: "Hourly Timer for Home Assistant",
-    repo: "hourly-timer-integration",
+    name: "Home Assistant Core Contributions",
+    repo: "home-assistant-core",
+    url: "https://github.com/home-assistant/core/pulls?q=is%3Apr+author%3Ahod25+is%3Amerged",
+    linkLabel: "View merged PRs",
+    summary: "Merged pull requests in Home Assistant, one of the largest open-source Python projects.",
+    highlights: [
+      "Added countdown entities for Tuya smart sockets, tested on real hardware and reviewed by a core maintainer.",
+      "Fixed noisy subscription-failure logging in the async_upnp_client library (shipped in 0.49.1), then upgraded it in core.",
+    ],
+    stack: ["Python", "asyncio", "pytest", "Code review"],
+    badge: "Open source",
+  },
+  {
+    name: "Dial Timer for Home Assistant",
+    repo: "ha-dial-timer",
     summary: "Open-source Home Assistant integration with a circular timer card for switches, lights and fans.",
     highlights: [
-      "Published and installable via HACS.",
+      "In the HACS default store, with regular releases.",
       "pytest test suite and GitHub Actions validation on every push.",
     ],
     stack: ["Python", "JavaScript", "pytest", "GitHub Actions", "HACS"],
